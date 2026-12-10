@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naoya & Tsugumi｜Wedding Invitation</title>
+<meta name="description" content="2027.5.21 吉田尚也・藏方つぐみ 結婚式のご案内">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   写真の差し替え：photos/ フォルダに下記の名前で置くと自動で反映されます
+   hero.jpg / groom.jpg / bride.jpg / story-*.jpg（HTMLの data-photo の名前と合わせる）
+   ========================================================= */
+:root{
+  --ivory:#F5F2EC;
+  --paper:#FBFAF7;
+  --ink:#1D1D1F;
+  --ink-soft:#4A4A4D;
+  --muted:#8A8880;
+  --line:rgba(29,29,31,.12);
+  --night:#0D0D0E;
+  --night-2:#161617;
+  --on-night:#F5F2EC;
+  --on-night-muted:rgba(245,242,236,.55);
+  --gold:#B39467;
+  --serif-en:"Cormorant Garamond", "Times New Roman", serif;
+  --serif-ja:"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans:"Inter", -apple-system, "Hiragino Sans", sans-serif;
+  --gutter:clamp(20px, 5vw, 64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--night);color:var(--ink);
+  font-family:var(--serif-ja);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- 写真スロット（未配置ならグラデーションで代替） ---------- */
+.ph{
+  --img:none;
+  position:relative;overflow:hidden;background-color:#2a2724;
+  background-image:var(--img), linear-gradient(135deg,#3b3530 0%,#1f1c1a 55%,#4a4038 100%);
+  background-size:cover;background-position:center;
+}
+.ph::after{
+  content:attr(data-label);
+  position:absolute;left:14px;bottom:12px;
+  font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.38);
+}
+.ph.has-img::after{display:none}
+.ph.light{background-image:var(--img), linear-gradient(135deg,#e9e3d8 0%,#d8d0c2 60%,#efe9df 100%)}
+.ph.light::after{color:rgba(0,0,0,.3)}
+
+/* ---------- 上部の進捗バーとナビ ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:50;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px var(--gutter);
+  font:400 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;mix-blend-mode:difference;
+}
+.topnav a{text-decoration:none}
+.topnav .rsvp-link{border:1px solid currentColor;padding:9px 14px;border-radius:999px}
+
+/* ---------- 1. HERO：写真が画面いっぱいに広がる ---------- */
+.hero{height:280vh;background:var(--night);position:relative}
+.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero .frame{
+  position:absolute;inset:0;
+  clip-path:inset(24% 30% 24% 30% round 18px);
+  will-change:clip-path;
+}
+.hero .frame .ph{position:absolute;inset:0;transform:scale(1.25);will-change:transform}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55));opacity:.55}
+.hero .title{position:relative;z-index:2;text-align:center;color:var(--on-night);pointer-events:none}
+.hero .eyebrow{font:400 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--on-night-muted);margin-bottom:28px}
+.hero h1{
+  font-family:var(--serif-en);font-weight:300;
+  font-size:clamp(56px, 13vw, 190px);line-height:.92;letter-spacing:-.01em;
+}
+.hero h1 .amp{display:block;font-style:italic;font-size:.42em;color:var(--gold);margin:.12em 0}
+.hero h1 .w{display:inline-block}
+.hero .date-s{margin-top:30px;font:300 13px/1 var(--sans);letter-spacing:.5em;color:var(--on-night-muted)}
+.hero .cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  font:400 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--on-night-muted);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.hero .cue::after{content:"";width:1px;height:42px;background:linear-gradient(var(--on-night-muted),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero .after{
+  position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;color:#fff;opacity:0;
+}
+.hero .after p{font-family:var(--serif-en);font-style:italic;font-weight:300;font-size:clamp(22px,3.4vw,40px)}
+.hero .after span{display:block;margin-top:10px;font:400 11px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;opacity:.75}
+
+/* ---------- 2. DATE：数字が組み上がる ---------- */
+.date{height:240vh;background:var(--night);color:var(--on-night);position:relative}
+.date .stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0 var(--gutter)}
+.label{font:500 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.date .label{margin-bottom:4vh}
+.date .digits{display:flex;align-items:center;font-family:var(--serif-en);font-weight:300;line-height:.8;font-size:clamp(110px, 30vw, 380px);letter-spacing:-.04em}
+.date .digits .dot{width:.09em;height:.09em;border-radius:50%;background:var(--gold);margin:0 .12em;align-self:flex-end;margin-bottom:.08em}
+.date .meta{margin-top:5vh;display:flex;gap:clamp(18px,4vw,48px);font:300 13px/1 var(--sans);letter-spacing:.3em;color:var(--on-night-muted);text-transform:uppercase}
+.countdown{margin-top:7vh;display:grid;grid-template-columns:repeat(4,auto);gap:clamp(18px,5vw,64px)}
+.countdown div{text-align:center}
+.countdown b{display:block;font:300 clamp(34px,6vw,64px)/1 var(--serif-en);font-variant-numeric:tabular-nums}
+.countdown small{display:block;margin-top:10px;font:400 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--on-night-muted)}
+
+/* ---------- 3. MESSAGE：文字が一文字ずつ浮かび上がる ---------- */
+.message{background:var(--ivory);padding:22vh var(--gutter) 26vh;position:relative}
+.message .inner{max-width:760px;margin:0 auto;text-align:center}
+.message .label{display:block;margin-bottom:56px}
+.message .body{font-size:clamp(17px,2.2vw,24px);line-height:2.35;letter-spacing:.14em;color:var(--ink)}
+.message .body .ch{opacity:1}
+.message .sign{font-size:15px;letter-spacing:.3em;color:var(--muted)}
+.message .sign.top{margin-bottom:36px}
+.message .sign.end{margin-top:36px}
+
+/* ---------- 4. PROFILE ---------- */
+.profile{background:var(--paper);padding:16vh var(--gutter) 18vh}
+.section-head{text-align:center;margin-bottom:12vh}
+.section-head h2{font:300 clamp(48px,9vw,120px)/1 var(--serif-en);letter-spacing:-.01em;margin-top:22px}
+.section-head h2 em{font-style:italic;color:var(--gold)}
+.person{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:center;max-width:1160px;margin:0 auto}
+.person + .person{margin-top:18vh}
+.person.rev .photo-wrap{order:2}
+.photo-wrap{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden}
+.photo-wrap .ph{position:absolute;inset:-12% 0;will-change:transform}
+.person .role{font:500 11px/1 var(--sans);letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+.person h3{font-family:var(--serif-ja);font-weight:500;font-size:clamp(28px,3.4vw,40px);letter-spacing:.18em;margin:18px 0 6px}
+.person .en{font:italic 300 22px/1 var(--serif-en);color:var(--muted);margin-bottom:36px}
+.person p{font-size:15px;line-height:2.25;letter-spacing:.08em;color:var(--ink-soft)}
+
+/* ---------- 5. ALBUM：横スクロール ---------- */
+.album{background:var(--night);color:var(--on-night);position:relative}
+.album .pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.album .head{padding:0 var(--gutter);display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5vh}
+.album .head h2{font:300 clamp(44px,7vw,96px)/1 var(--serif-en)}
+.album .head h2 em{font-style:italic;color:var(--gold)}
+.album .count{font:400 12px/1 var(--sans);letter-spacing:.3em;color:var(--on-night-muted)}
+.album .track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--gutter);will-change:transform;width:max-content}
+.album .card{flex:none;width:clamp(240px,34vw,460px);aspect-ratio:4/5;border-radius:14px}
+.album .card:nth-child(even){aspect-ratio:1/1;align-self:center}
+.album .card:nth-child(3n){width:clamp(280px,46vw,640px);aspect-ratio:3/2;align-self:flex-end}
+
+/* ---------- 6. PARTY INFORMATION ---------- */
+.info{background:var(--ivory);padding:16vh var(--gutter) 16vh}
+.info .wrap{max-width:980px;margin:0 auto}
+.dayline{text-align:center;margin-bottom:12vh}
+.dayline .big{font:300 clamp(30px,5vw,56px)/1.2 var(--serif-en);letter-spacing:.02em}
+.dayline .big span{color:var(--gold);font-style:italic}
+.dayline .ja{margin-top:14px;font-size:14px;letter-spacing:.3em;color:var(--muted)}
+
+.timeline{position:relative;max-width:680px;margin:0 auto}
+.timeline .rail{position:absolute;left:96px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.timeline .rail i{position:absolute;inset:0;background:var(--gold);transform-origin:top;transform:scaleY(1)}
+.tl-item{display:grid;grid-template-columns:96px 1fr;gap:0;padding:0 0 9vh}
+.tl-item:last-child{padding-bottom:0}
+.tl-item time{font:300 30px/1 var(--serif-en);font-variant-numeric:tabular-nums;padding-right:28px;text-align:right}
+.tl-item .c{position:relative;padding-left:40px}
+.tl-item .c::before{content:"";position:absolute;left:-4px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--ivory);border:1px solid var(--gold)}
+.tl-item h4{font:500 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.tl-item h5{font-size:22px;font-weight:500;letter-spacing:.2em;margin:12px 0 14px}
+.tl-item p{font-size:14px;line-height:2.1;letter-spacing:.06em;color:var(--ink-soft)}
+.slots{margin-top:22px;border-top:1px solid var(--line)}
+.slots div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.06em}
+.slots b{font:400 15px/1.4 var(--serif-en);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
+.note{
+  margin:14vh auto 0;max-width:680px;padding:44px clamp(24px,5vw,56px);
+  background:var(--paper);border-radius:18px;text-align:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.03), 0 30px 60px -40px rgba(60,40,20,.25);
+}
+.note .label{display:block;margin-bottom:20px}
+.note p{font-size:14px;line-height:2.2;letter-spacing:.08em;color:var(--ink-soft)}
+
+/* ---------- 7. ACCESS ---------- */
+.access{background:var(--paper);padding:16vh var(--gutter)}
+.access .wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:center}
+.access h3{font:300 clamp(46px,6.5vw,88px)/1 var(--serif-en);margin:20px 0 8px}
+.access .kana{font-size:14px;letter-spacing:.3em;color:var(--muted)}
+.access dl{margin-top:44px;border-top:1px solid var(--line)}
+.access dl div{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.9;letter-spacing:.05em}
+.access dt{font:500 10px/2.6 var(--sans);letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.access .transport{margin-top:28px;font-size:13px;line-height:2.1;letter-spacing:.05em;color:var(--ink-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font:500 12px/1 var(--sans);letter-spacing:.16em;
+  padding:16px 24px;border-radius:999px;border:1px solid var(--ink);transition:background .3s,color .3s;
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translateX(4px)}
+.map{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#e6e1d8}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05) brightness(1.02)}
+
+/* ---------- 8. RSVP ---------- */
+.rsvp{background:var(--night);color:var(--on-night);position:relative;overflow:hidden}
+.rsvp .bg{position:absolute;inset:-10% 0;opacity:.22;filter:blur(4px) saturate(.8)}
+.rsvp .bg .ph{position:absolute;inset:0}
+.rsvp .inner{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18vh var(--gutter)}
+.rsvp h2{font:300 clamp(52px,11vw,150px)/.95 var(--serif-en);margin:26px 0 40px}
+.rsvp h2 em{font-style:italic;color:var(--gold)}
+.rsvp .deadline{font-size:15px;line-height:2.2;letter-spacing:.12em;color:var(--on-night-muted)}
+.rsvp .deadline strong{display:block;font-weight:500;color:var(--on-night);font-size:clamp(20px,2.6vw,26px);letter-spacing:.14em;margin:6px 0}
+.btn.primary{
+  margin-top:48px;background:var(--on-night);color:var(--night);border-color:var(--on-night);
+  padding:22px 40px;font-size:13px;
+}
+.btn.primary:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.rsvp .fine{margin-top:28px;font-size:12px;letter-spacing:.08em;line-height:2;color:var(--on-night-muted)}
+footer{background:var(--night);color:var(--on-night-muted);text-align:center;padding:0 var(--gutter) 56px;font:italic 300 18px/1 var(--serif-en);letter-spacing:.06em}
+
+/* ---------- 未定の項目（決まったら書き換える） ---------- */
+.tbd{text-decoration:underline dashed rgba(179,148,103,.7);text-underline-offset:.22em;text-decoration-thickness:1px}
+.hero .frame .ph{background-position:50% 62%}
+
+/* ---------- 差出人 ---------- */
+.message .from{margin-top:56px;font-size:16px;line-height:2;letter-spacing:.3em}
+
+/* ---------- プロフィールの項目 ---------- */
+.facts{border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.facts dt{font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.facts dd{font-size:16px;letter-spacing:.1em}
+
+/* ---------- Our Story のカード ---------- */
+.album .card{display:flex;flex-direction:column;gap:18px;aspect-ratio:auto !important;align-self:center !important;width:clamp(240px,30vw,400px) !important}
+.album .card .ph{width:100%;aspect-ratio:4/5;border-radius:14px}
+.album .card:nth-child(even) .ph{aspect-ratio:1/1}
+.album figcaption time{display:block;font:400 italic 22px/1 var(--serif-en);color:var(--gold)}
+.album figcaption p{margin-top:10px;font-size:14px;letter-spacing:.12em;color:var(--on-night)}
+.album .card.text .tc{
+  aspect-ratio:4/5;border-radius:14px;border:1px solid rgba(245,242,236,.18);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:28px;
+}
+.album .card.text time{font:400 italic 24px/1 var(--serif-en);color:var(--gold)}
+.album .card.text .big{font-size:clamp(26px,3vw,36px);line-height:1.6;letter-spacing:.2em}
+.album .card.text p:last-child{font-size:13px;letter-spacing:.14em;color:var(--on-night-muted)}
+.album .card.gold .tc{background:linear-gradient(160deg,rgba(179,148,103,.22),rgba(179,148,103,.04));border-color:rgba(179,148,103,.5)}
+
+/* ---------- 地図（会場未定のとき） ---------- */
+.venue-photo{max-width:1160px;margin:0 auto 12vh;aspect-ratio:16/9 !important}
+@media (max-width:760px){.venue-photo{aspect-ratio:4/3 !important}}
+.map-empty{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  font:300 italic 44px/1 var(--serif-en);color:var(--muted);
+  background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(0,0,0,.025) 22px 23px)}
+.map-empty span{font:400 12px/1.6 var(--serif-ja);font-style:normal;letter-spacing:.14em}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 760px){
+  .hero .frame{clip-path:inset(20% 14% 26% 14% round 14px)}
+  .person{grid-template-columns:1fr}
+  .person.rev .photo-wrap{order:0}
+  .person p{font-size:14px}
+  .access .wrap{grid-template-columns:1fr}
+  .map{aspect-ratio:1/1}
+  .timeline .rail{left:64px}
+  .tl-item{grid-template-columns:64px 1fr}
+  .tl-item time{font-size:22px;padding-right:18px}
+  .tl-item .c{padding-left:26px}
+  .countdown{grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:420px}
+  .date .meta{flex-direction:column;align-items:center;gap:14px}
+  .album .card{width:70vw !important}
+  .facts div{grid-template-columns:80px 1fr}
+  .message .body{font-size:3.85vw;letter-spacing:.06em;line-height:2.3;white-space:nowrap}
+  .topnav .names{display:none}
+}
+
+/* 動きを減らす設定の人には静止表示 */
+@media (prefers-reduced-motion: reduce){
+  .hero{height:auto}
+  .hero .stage{position:relative}
+  .hero .frame{clip-path:none}
+  .date{height:auto}.date .stage{position:relative}
+  .hero .cue::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<nav class="topnav">
+  <a href="#top" class="names">N &amp; T</a>
+  <span></span>
+  <a href="#rsvp" class="rsvp-link">RSVP</a>
+</nav>
+
+<!-- ============================================================
+     【要記入】と書いた所（class="tbd"）は、時刻・披露宴会場・回答期限が決まったら書き換えてください
+     ============================================================ -->
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="stage">
+    <div class="frame"><div class="ph" data-photo="hero" data-label="Photo · hero"></div><div class="veil"></div></div>
+    <div class="title">
+      <p class="eyebrow">Wedding Invitation</p>
+      <h1><span class="w">Naoya</span><span class="amp">and</span><span class="w">Tsugumi</span></h1>
+      <p class="date-s">2027 . 05 . 21</p>
+    </div>
+    <div class="after"><p>We are getting married.</p><span>結婚式のご案内</span></div>
+    <div class="cue">Scroll</div>
+  </div>
+</section>
+
+<!-- 2. DATE -->
+<section class="date" id="date">
+  <div class="stage">
+    <p class="label">Save the Date</p>
+    <div class="digits"><span class="d1">05</span><span class="dot"></span><span class="d2">21</span></div>
+    <div class="meta"><span>2027</span><span>Friday</span><span>Karuizawa</span></div>
+    <!-- data-date の時刻は仮（0時）。挙式の時刻が決まったら書き換える -->
+    <div class="countdown" id="countdown" data-date="2027-05-21T00:00:00+09:00" aria-label="挙式までのカウントダウン">
+      <div><b data-k="d">--</b><small>Days</small></div>
+      <div><b data-k="h">--</b><small>Hours</small></div>
+      <div><b data-k="m">--</b><small>Minutes</small></div>
+      <div><b data-k="s">--</b><small>Seconds</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MESSAGE -->
+<section class="message" id="message">
+  <div class="inner">
+    <span class="label">Message</span>
+    <p class="sign top">謹啓</p>
+    <p class="body" data-split>皆様におかれましては<br>ご清祥のこととお慶び申し上げます<br>このたび 私たちは結婚式を<br>挙げることになりました<br>つきましては 日頃お世話になっている皆様に<br>お集まりいただきささやかな披露宴を<br>催したいと存じます<br>ご多用中 誠に恐縮ではございますが<br>ご来臨の栄を賜りたく<br>謹んでご案内申し上げます</p>
+    <p class="sign end">謹白</p>
+    <p class="from">吉田 尚也<br>藏方 つぐみ</p>
+  </div>
+</section>
+
+<!-- 4. PROFILE -->
+<section class="profile" id="profile">
+  <div class="section-head reveal">
+    <span class="label">Profile</span>
+    <h2>The <em>two</em> of us</h2>
+  </div>
+
+  <article class="person">
+    <div class="photo-wrap"><div class="ph light" data-photo="groom" data-label="Photo · groom" style="background-position:50% 30%"></div></div>
+    <div class="text reveal">
+      <p class="role">Groom</p>
+      <h3>吉田 尚也</h3>
+      <p class="en">Naoya Yoshida</p>
+      <dl class="facts">
+        <div><dt>Birthday</dt><dd>1994.7.18</dd></div>
+        <div><dt>From</dt><dd>兵庫県</dd></div>
+        <div><dt>Work</dt><dd>プロダクトマネージャー</dd></div>
+        <div><dt>Likes</dt><dd>サウナ・犬</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="person rev">
+    <div class="photo-wrap"><div class="ph light" data-photo="bride" data-label="Photo · bride" style="background-position:40% 50%"></div></div>
+    <div class="text reveal">
+      <p class="role">Bride</p>
+      <h3>藏方 つぐみ</h3>
+      <p class="en">Tsugumi Kurakata</p>
+      <dl class="facts">
+        <div><dt>Birthday</dt><dd>1998.9.24</dd></div>
+        <div><dt>From</dt><dd>東京都</dd></div>
+        <div><dt>Work</dt><dd>本社営業管理</dd></div>
+        <div><dt>Likes</dt><dd>刑事ドラマ鑑賞</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<!-- 5. OUR STORY：横スクロール -->
+<section class="album" id="story">
+  <div class="pin">
+    <div class="head"><h2>Our <em>Story</em></h2><span class="count"><span id="albumNo">01</span> / <span id="albumTotal">16</span></span></div>
+    <div class="track">
+      <figure class="card"><div class="ph" data-photo="story-naoya-baby" data-label=""></div>
+        <figcaption><time>1994.7.18</time><p>尚也 兵庫県に生まれる</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-tsugumi-baby" data-label=""></div>
+        <figcaption><time>1998.9.24</time><p>つぐみ 東京都に生まれる</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-naoya-kid" data-label="" style="background-position:60% 30%"></div>
+        <figcaption><time>Childhood</time><p>野球に夢中だった尚也</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-tsugumi-kid" data-label=""></div>
+        <figcaption><time>Childhood</time><p>いつも元気いっぱいのつぐみ</p></figcaption></figure>
+      <figure class="card text"><div class="tc"><time>2026.1.24</time><p class="big">おつきあい<br>スタート</p><p>マッチングアプリで出会う</p></div></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-04" data-label="" style="background-position:50% 20%"></div>
+        <figcaption><time>2026.4</time><p>ロメと一緒にピクニック</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-05" data-label="" style="background-position:50% 35%"></div>
+        <figcaption><time>2026.5</time><p>ふたりとロメの休日</p></figcaption></figure>
+      <figure class="card text"><div class="tc"><time>2026.6</time><p class="big">ふたり暮らし<br>スタート</p><p>家族のロメと三人で</p></div></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-07a" data-label="" style="background-position:50% 40%"></div>
+        <figcaption><time>2026.7</time><p>夕暮れの横浜で</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-07b" data-label="" style="background-position:60% 50%"></div>
+        <figcaption><time>2026.7</time><p>夏のおでかけ</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-proposal" data-label="" style="background-position:50% 30%"></div>
+        <figcaption><time>2026.9.18</time><p>京都でプロポーズ</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-proposal-2" data-label="" style="background-position:50% 55%"></div>
+        <figcaption><time>2026.9.18</time><p>白いバラの花束</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-kaoawase" data-label="" style="background-position:50% 40%"></div>
+        <figcaption><time>2026.10.10</time><p>両家顔合わせ</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-rings" data-label="" style="background-position:50% 50%"></div>
+        <figcaption><time>2026.10</time><p>ふたりの指輪</p></figcaption></figure>
+      <figure class="card text"><div class="tc"><time>2026.11.22</time><p class="big">入籍</p><p>夫婦になりました</p></div></figure>
+      <figure class="card text gold"><div class="tc"><time>2027.5.21</time><p class="big">そして<br>結婚式へ</p><p>皆さまと迎える新しい一日</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PARTY INFORMATION -->
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="dayline reveal">
+      <span class="label">Party Information</span>
+      <p class="big" style="margin-top:24px">Friday, <span>21</span> May 2027</p>
+      <p class="ja">2027年5月21日（金）</p>
+    </div>
+
+    <div class="timeline">
+      <div class="rail"><i></i></div>
+      <div class="tl-item reveal">
+        <time class="tbd">00:00</time>
+        <div class="c">
+          <h4>Reception</h4>
+          <h5>受付</h5>
+          <p>お時間に余裕をもってお越しくださいませ</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <time class="tbd">00:00</time>
+        <div class="c">
+          <h4>Ceremony</h4>
+          <h5>挙式</h5>
+          <p>石の教会 内村鑑三記念堂<br>当日は挙式よりご参列くださいますよう<br>ご案内申し上げます</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <time class="tbd">00:00</time>
+        <div class="c">
+          <h4>Party</h4>
+          <h5>披露宴</h5>
+          <p class="tbd">会場名</p>
+          <p>ささやかではございますが<br>おもてなしの席をご用意しております</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ACCESS -->
+<section class="access" id="access">
+  <div class="venue-photo photo-wrap"><div class="ph" data-photo="venue" data-label=""></div></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="label">Venue</span>
+      <h3>Stone Church</h3>
+      <p class="kana">石の教会 内村鑑三記念堂</p>
+      <dl>
+        <div><dt>Address</dt><dd>〒389-0100<br>長野県北佐久郡軽井沢町星野</dd></div>
+        <div><dt>Tel</dt><dd><a href="tel:0267452288">0267-45-2288</a></dd></div>
+      </dl>
+      <p class="transport">北陸新幹線 軽井沢駅より車で約15分<br>しなの鉄道 中軽井沢駅より車で約5分<br>上信越自動車道 碓氷軽井沢ICより車で約20分<br>駐車場あり（無料）</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E3%81%AE%E6%95%99%E4%BC%9A+%E5%86%85%E6%9D%91%E9%91%91%E4%B8%89%E8%A8%98%E5%BF%B5%E5%A0%82" target="_blank" rel="noopener">Google マップで開く <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="map reveal"><iframe loading="lazy" title="石の教会 内村鑑三記念堂の地図" src="https://www.google.com/maps?q=%E7%9F%B3%E3%81%AE%E6%95%99%E4%BC%9A+%E5%86%85%E6%9D%91%E9%91%91%E4%B8%89%E8%A8%98%E5%BF%B5%E5%A0%82&output=embed"></iframe></div>
+  </div>
+</section>
+
+<!-- 8. RSVP -->
+<section class="rsvp" id="rsvp">
+  <div class="bg"><div class="ph" data-photo="closing" data-label="" style="background-position:50% 40%"></div></div>
+  <div class="inner">
+    <span class="label">RSVP</span>
+    <h2>Will you <em>join</em> us?</h2>
+    <!-- 【要記入】回答期限・回答フォームのURL -->
+    <p class="deadline">お手数ではございますが<strong class="tbd">20XX年X月X日（X）</strong>までにご回答くださいますようお願いいたします</p>
+    <a class="btn primary" id="rsvpBtn" href="#" target="_blank" rel="noopener">招待状に回答する <span class="arr">→</span></a>
+    <p class="fine">万が一ご都合が合わなくなってしまった場合は 直接ご連絡ください</p>
+  </div>
+</section>
+<footer>Naoya &amp; Tsugumi — 2027.05.21</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ---------- 写真の読み込み（photos/ に置けば自動で表示） ---------- */
+document.querySelectorAll('[data-photo]').forEach(el => {
+  const name = el.dataset.photo;
+  const tryExt = ['jpg','png','webp'];
+  (function next(i){
+    if (i >= tryExt.length) return;
+    const src = `photos/${name}.${tryExt[i]}`;
+    const im = new Image();
+    im.onload = () => { el.style.setProperty('--img', `url("${src}")`); el.classList.add('has-img'); };
+    im.onerror = () => next(i + 1);
+    im.src = src;
+  })(0);
+});
+
+/* ---------- カウントダウン ---------- */
+(function(){
+  const box = document.getElementById('countdown');
+  if (!box.dataset.date) return;           // 日付が未記入なら「--」のまま
+  const target = new Date(box.dataset.date).getTime();
+  const els = {}; box.querySelectorAll('b').forEach(b => els[b.dataset.k] = b);
+  const pad = n => String(n).padStart(2, '0');
+  function tick(){
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    els.d.textContent = d; els.h.textContent = pad(Math.floor(s / 3600));
+    els.m.textContent = pad(Math.floor(s % 3600 / 60)); els.s.textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- スクロール演出 ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && window.ScrollTrigger && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+
+  // なめらかスクロール（読み込めなければ通常スクロール）
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, { duration: 1.6 });
+    }));
+  }
+
+  // 進捗バー
+  gsap.to('.progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+  // 1. HERO：小さな写真が画面いっぱいに → タイトルが散って消える
+  gsap.from('.hero .title > *', { y: 40, opacity: 0, duration: 1.4, stagger: .15, ease: 'power3.out', delay: .2 });
+  gsap.from('.hero .frame', { opacity: 0, duration: 1.6, ease: 'power2.out' });
+  const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+  heroTl
+    .to('.hero .cue', { opacity: 0, duration: .1 }, 0)
+    .to('.hero .frame', { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+    .to('.hero .frame .ph', { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
+    .to('.hero h1 .w:first-child', { xPercent: -60, opacity: 0, duration: .7 }, .15)
+    .to('.hero h1 .w:last-child', { xPercent: 60, opacity: 0, duration: .7 }, .15)
+    .to('.hero h1 .amp, .hero .eyebrow, .hero .date-s', { opacity: 0, y: -20, duration: .5 }, .15)
+    .to('.hero .veil', { opacity: 1, duration: .5 }, .7)
+    .fromTo('.hero .after', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, 1.0)
+    .to({}, { duration: .3 });
+
+  // 2. DATE：数字が左右から集まり、カウントダウンが現れる
+  const dateTl = gsap.timeline({ scrollTrigger: { trigger: '.date', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+  dateTl
+    .from('.date .label', { opacity: 0, y: 20, duration: .3 }, 0)
+    .from('.date .d1', { xPercent: -70, opacity: 0, duration: .8, ease: 'power3.out' }, 0)
+    .from('.date .d2', { xPercent: 70, opacity: 0, duration: .8, ease: 'power3.out' }, 0)
+    .from('.date .dot', { scale: 0, duration: .4 }, .5)
+    .from('.date .meta span', { opacity: 0, y: 16, stagger: .08, duration: .3 }, .7)
+    .from('.date .countdown > div', { opacity: 0, y: 30, stagger: .08, duration: .4 }, 1.0)
+    .to({}, { duration: .4 });
+
+  // 3. MESSAGE：Apple風の文字ハイライト（一文字ずつ濃くなる）
+  const body = document.querySelector('[data-split]');
+  body.innerHTML = body.innerHTML.split(/(<br>)/).map(part =>
+    part === '<br>' ? part : [...part].map(c => `<span class="ch">${c}</span>`).join('')
+  ).join('');
+  gsap.fromTo('.message .ch', { opacity: .12 }, {
+    opacity: 1, stagger: .05, ease: 'none',
+    scrollTrigger: { trigger: '.message .body', start: 'top 78%', end: 'bottom 45%', scrub: true }
+  });
+  gsap.from('.message .label, .message .sign', { opacity: 0, y: 20, stagger: .1, duration: 1,
+    scrollTrigger: { trigger: '.message', start: 'top 70%' } });
+
+  // ふわっと現れる共通演出
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.from(el, { opacity: 0, y: 60, duration: 1.3, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+
+  // 4. PROFILE：写真のパララックス＋窓が開く
+  gsap.utils.toArray('.photo-wrap').forEach(w => {
+    gsap.fromTo(w.querySelector('.ph'), { yPercent: -8 }, { yPercent: 8, ease: 'none',
+      scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from(w, { clipPath: 'inset(30% 30% 30% 30% round 14px)', duration: 1.6, ease: 'power3.inOut',
+      scrollTrigger: { trigger: w, start: 'top 80%' } });
+  });
+
+  // 5. ALBUM：縦スクロールで横に流れる
+  const track = document.querySelector('.album .track');
+  const dist = () => track.scrollWidth - window.innerWidth;
+  const no = document.getElementById('albumNo');
+  gsap.to(track, {
+    x: () => -dist(), ease: 'none',
+    scrollTrigger: {
+      trigger: '.album', start: 'top top', end: () => '+=' + dist() * (mobile ? 1.2 : 1),
+      pin: '.album .pin', scrub: 1, invalidateOnRefresh: true,
+      onUpdate: s => { const n = track.children.length; no.textContent = String(Math.min(n, Math.floor(s.progress * (n - .001)) + 1)).padStart(2, '0'); }
+    }
+  });
+  gsap.utils.toArray('.album .card').forEach((c, i) => {
+    gsap.fromTo(c, { y: i % 2 ? 40 : -40 }, { y: i % 2 ? -40 : 40, ease: 'none',
+      scrollTrigger: { trigger: '.album', start: 'top top', end: () => '+=' + dist(), scrub: true } });
+  });
+
+  // 6. TIMELINE：線が伸びる
+  gsap.fromTo('.timeline .rail i', { scaleY: 0 }, { scaleY: 1, ease: 'none',
+    scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+
+  // 8. RSVP：背景がゆっくり動き、見出しが浮かぶ
+  gsap.fromTo('.rsvp .bg', { yPercent: -8 }, { yPercent: 8, ease: 'none',
+    scrollTrigger: { trigger: '.rsvp', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.rsvp .inner > *', { opacity: 0, y: 50, stagger: .12, duration: 1.2, ease: 'power3.out',
+    scrollTrigger: { trigger: '.rsvp', start: 'top 60%' } });
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
