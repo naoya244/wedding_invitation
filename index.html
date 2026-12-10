@@ -257,6 +257,17 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
   background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(0,0,0,.025) 22px 23px)}
 .map-empty span{font:400 12px/1.6 var(--serif-ja);font-style:normal;letter-spacing:.14em}
 
+/* ---------- MOMENTS ギャラリー ---------- */
+.gallery{background:var(--paper);padding:16vh var(--gutter) 20vh;overflow:hidden}
+.gallery .section-head{margin-bottom:10vh}
+.gallery .sub{margin-top:22px;font-size:14px;letter-spacing:.24em;color:var(--muted)}
+.g-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,22px);max-width:1160px;margin:0 auto;align-items:start}
+.g-col{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,22px);will-change:transform}
+.g-col.c2{margin-top:12vh}
+.g-item{border-radius:14px;aspect-ratio:4/5}
+.g-col .g-item:nth-child(2){aspect-ratio:3/4}
+.g-col.c2 .g-item:nth-child(odd){aspect-ratio:1/1}
+
 /* ---------- スマホ ---------- */
 @media (max-width: 760px){
   .hero .frame{clip-path:inset(20% 14% 26% 14% round 14px)}
@@ -273,6 +284,9 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
   .date .meta{flex-direction:column;align-items:center;gap:14px}
   .album .card{width:70vw !important}
   .facts div{grid-template-columns:80px 1fr}
+  .g-cols{grid-template-columns:repeat(2,1fr)}
+  .g-col.c3{display:none}
+  .g-col.c2{margin-top:8vh}
   .message .body{font-size:3.85vw;letter-spacing:.06em;line-height:2.3;white-space:nowrap}
   .topnav .names{display:none}
 }
@@ -382,7 +396,7 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
 <!-- 5. OUR STORY：横スクロール -->
 <section class="album" id="story">
   <div class="pin">
-    <div class="head"><h2>Our <em>Story</em></h2><span class="count"><span id="albumNo">01</span> / <span id="albumTotal">16</span></span></div>
+    <div class="head"><h2>Our <em>Story</em></h2><span class="count"><span id="albumNo">01</span> / <span id="albumTotal">17</span></span></div>
     <div class="track">
       <figure class="card"><div class="ph" data-photo="story-naoya-baby" data-label=""></div>
         <figcaption><time>1994.7.18</time><p>尚也 兵庫県に生まれる</p></figcaption></figure>
@@ -393,25 +407,57 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
       <figure class="card"><div class="ph" data-photo="story-tsugumi-kid" data-label=""></div>
         <figcaption><time>Childhood</time><p>いつも元気いっぱいのつぐみ</p></figcaption></figure>
       <figure class="card text"><div class="tc"><time>2026.1.24</time><p class="big">おつきあい<br>スタート</p><p>マッチングアプリで出会う</p></div></figure>
-      <figure class="card"><div class="ph" data-photo="story-2026-04" data-label="" style="background-position:50% 20%"></div>
-        <figcaption><time>2026.4</time><p>ロメと一緒にピクニック</p></figcaption></figure>
-      <figure class="card"><div class="ph" data-photo="story-2026-05" data-label="" style="background-position:50% 35%"></div>
-        <figcaption><time>2026.5</time><p>ふたりとロメの休日</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-03" data-label="" style="background-position:55% 50%"></div>
+        <figcaption><time>2026.3</time><p>はじめての桜</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-04b" data-label="" style="background-position:50% 40%"></div>
+        <figcaption><time>2026.4</time><p>ロメと一緒にお花見</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-05b" data-label="" style="background-position:50% 30%"></div>
+        <figcaption><time>2026.5</time><p>晴れた日のおでかけ</p></figcaption></figure>
       <figure class="card text"><div class="tc"><time>2026.6</time><p class="big">ふたり暮らし<br>スタート</p><p>家族のロメと三人で</p></div></figure>
       <figure class="card"><div class="ph" data-photo="story-2026-07a" data-label="" style="background-position:50% 40%"></div>
         <figcaption><time>2026.7</time><p>夕暮れの横浜で</p></figcaption></figure>
-      <figure class="card"><div class="ph" data-photo="story-2026-07b" data-label="" style="background-position:60% 50%"></div>
-        <figcaption><time>2026.7</time><p>夏のおでかけ</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-08" data-label="" style="background-position:50% 40%"></div>
+        <figcaption><time>2026.8</time><p>夏祭りの夜</p></figcaption></figure>
       <figure class="card"><div class="ph" data-photo="story-proposal" data-label="" style="background-position:50% 30%"></div>
         <figcaption><time>2026.9.18</time><p>京都でプロポーズ</p></figcaption></figure>
-      <figure class="card"><div class="ph" data-photo="story-proposal-2" data-label="" style="background-position:50% 55%"></div>
-        <figcaption><time>2026.9.18</time><p>白いバラの花束</p></figcaption></figure>
+      <figure class="card"><div class="ph" data-photo="story-2026-09-kyoto" data-label="" style="background-position:50% 60%"></div>
+        <figcaption><time>2026.9</time><p>京都の旅</p></figcaption></figure>
       <figure class="card"><div class="ph" data-photo="story-kaoawase" data-label="" style="background-position:50% 40%"></div>
         <figcaption><time>2026.10.10</time><p>両家顔合わせ</p></figcaption></figure>
-      <figure class="card"><div class="ph" data-photo="story-rings" data-label="" style="background-position:50% 50%"></div>
+      <figure class="card"><div class="ph" data-photo="story-rings2" data-label="" style="background-position:50% 45%"></div>
         <figcaption><time>2026.10</time><p>ふたりの指輪</p></figcaption></figure>
-      <figure class="card text"><div class="tc"><time>2026.11.22</time><p class="big">入籍</p><p>夫婦になりました</p></div></figure>
+      <figure class="card"><div class="ph" data-photo="story-nyuseki" data-label="" style="background-position:60% 50%"></div>
+        <figcaption><time>2026.11.22</time><p>入籍 夫婦になりました</p></figcaption></figure>
       <figure class="card text gold"><div class="tc"><time>2027.5.21</time><p class="big">そして<br>結婚式へ</p><p>皆さまと迎える新しい一日</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5.5 MOMENTS：ギャラリー（列ごとに違う速さで流れる） -->
+<section class="gallery" id="moments">
+  <div class="section-head reveal">
+    <span class="label">Moments</span>
+    <h2>Little <em>moments</em></h2>
+    <p class="sub">ロメと三人で過ごした 大切な日々</p>
+  </div>
+  <div class="g-cols">
+    <div class="g-col c1">
+        <div class="g-item ph" data-photo="g-b110" data-label="" style="background-position:55% 40%"></div>
+        <div class="g-item ph" data-photo="g-b026" data-label="" style="background-position:50% 50%"></div>
+        <div class="g-item ph" data-photo="g-bouquet" data-label="" style="background-position:50% 50%"></div>
+        <div class="g-item ph" data-photo="g-b106" data-label="" style="background-position:50% 50%"></div>
+    </div>
+    <div class="g-col c2">
+        <div class="g-item ph" data-photo="g-b005" data-label="" style="background-position:50% 50%"></div>
+        <div class="g-item ph" data-photo="g-dome" data-label="" style="background-position:60% 50%"></div>
+        <div class="g-item ph" data-photo="g-b088" data-label="" style="background-position:50% 40%"></div>
+        <div class="g-item ph" data-photo="g-b067" data-label="" style="background-position:50% 40%"></div>
+    </div>
+    <div class="g-col c3">
+        <div class="g-item ph" data-photo="g-b069" data-label="" style="background-position:50% 40%"></div>
+        <div class="g-item ph" data-photo="g-b080" data-label="" style="background-position:50% 60%"></div>
+        <div class="g-item ph" data-photo="g-picnic" data-label="" style="background-position:50% 30%"></div>
+        <div class="g-item ph" data-photo="g-holiday" data-label="" style="background-position:50% 40%"></div>
     </div>
   </div>
 </section>
@@ -613,6 +659,15 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
   gsap.utils.toArray('.album .card').forEach((c, i) => {
     gsap.fromTo(c, { y: i % 2 ? 40 : -40 }, { y: i % 2 ? -40 : 40, ease: 'none',
       scrollTrigger: { trigger: '.album', start: 'top top', end: () => '+=' + dist(), scrub: true } });
+  });
+
+  // 5.5 MOMENTS：列ごとに違う速さで流れる
+  const gTrig = { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true };
+  gsap.fromTo('.g-col.c1', { y: mobile ? 40 : 80 }, { y: mobile ? -40 : -80, ease: 'none', scrollTrigger: gTrig });
+  gsap.fromTo('.g-col.c2', { y: mobile ? -40 : -140 }, { y: mobile ? 60 : 140, ease: 'none', scrollTrigger: { ...gTrig } });
+  gsap.fromTo('.g-col.c3', { y: 120 }, { y: -160, ease: 'none', scrollTrigger: { ...gTrig } });
+  gsap.utils.toArray('.g-item').forEach(el => {
+    gsap.from(el, { opacity: 0, scale: .92, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
   });
 
   // 6. TIMELINE：線が伸びる
