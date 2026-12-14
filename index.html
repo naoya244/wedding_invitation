@@ -145,6 +145,7 @@ em{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:0}
 .person.rev .photo-wrap{order:2}
 .photo-wrap{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden}
 .photo-wrap .ph{position:absolute;inset:-12% 0;will-change:transform}
+.photo-wrap .ph.still{inset:0}
 .person .role{font:500 11px/1 var(--display);letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
 .person h3{font-family:var(--display);font-weight:300;font-size:clamp(44px,5.4vw,76px);letter-spacing:-.035em;line-height:1;margin:18px 0 12px}
 .person .ja-name{font-size:18px;font-weight:500;letter-spacing:.24em;margin-bottom:36px}
@@ -392,7 +393,7 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
     <h2 class="h-display">The <em>two</em> of us</h2>
   </div>
   <article class="person">
-    <div class="photo-wrap"><div class="ph" data-photo="groom" style="background-position:50% 45%"></div></div>
+    <div class="photo-wrap"><div class="ph still" data-photo="groom" style="background-position:50% 0%"></div></div>
     <div class="text reveal">
       <p class="role">Groom</p>
       <h3>Naoya</h3>
@@ -668,7 +669,7 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
 /* ===== 出欠フォームの送信先（Google Apps Script のウェブアプリURL） ===== */
 const RSVP_ENDPOINT = '';
 /* 写真を差し替えたら数字を上げる（古い写真が残らないように） */
-const PHOTO_VERSION = 7;
+const PHOTO_VERSION = 8;
 
 /* ---------- 写真の読み込み ---------- */
 document.querySelectorAll('[data-photo]').forEach(el => {
@@ -844,7 +845,7 @@ if (window.gsap && window.ScrollTrigger && !reduce) {
 
   // 4. PROFILE / 会場写真：窓が開いてパララックス
   gsap.utils.toArray('.photo-wrap').forEach(w => {
-    gsap.fromTo(w.querySelector('.ph'), { yPercent: -8 }, { yPercent: 8, ease: 'none',
+    if (!w.querySelector('.ph.still')) gsap.fromTo(w.querySelector('.ph'), { yPercent: -8 }, { yPercent: 8, ease: 'none',
       scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from(w, { clipPath: 'inset(30% 30% 30% 30% round 18px)', duration: 1.6, ease: 'power3.inOut',
       scrollTrigger: { trigger: w, start: 'top 80%' } });
