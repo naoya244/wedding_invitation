@@ -31,6 +31,8 @@
  * ────────────────────────────────────────────
  */
 
+// 回答の控えを残すスプレッドシート（「結婚式 出欠回答」）
+const SHEET_ID = '1g1bxavo512ETMmVp9dE48weqc4q46jHxXmLxdttpRS0';
 const SHEET_NAME = '回答';
 const HEADERS = [
   '受付日時', '出欠', 'ゲスト', 'お名前', 'ふりがな', 'メール', '電話番号',
@@ -70,7 +72,7 @@ function formatMessage(d) {
 }
 
 function saveToSheet(d) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
@@ -108,3 +110,9 @@ function lineApi(path, payload) {
 }
 function pushToLine(to, text) { lineApi('push', { to, messages: [{ type: 'text', text }] }); }
 function replyToLine(replyToken, text) { lineApi('reply', { replyToken, messages: [{ type: 'text', text }] }); }
+
+// 初回に一度だけ実行して、スプレッドシートと外部通信の許可を出す
+function authorize() {
+  SpreadsheetApp.openById(SHEET_ID).getName();
+  UrlFetchApp.fetch('https://api.line.me/v2/bot/info', { muteHttpExceptions: true });
+}
