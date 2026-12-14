@@ -436,12 +436,28 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
         <div class="no"><small>Chapter</small>01</div>
         <div><p class="when">2026.1.24</p><h3>はじまり</h3><p>マッチングアプリで出会い<br>おつきあいがスタート</p></div>
       </div>
-      <div class="s-col single"><figure><div class="ph" data-photo="s-b008" style="background-position:50% 40%"></div><figcaption><time>2026.4</time>ロメと夜のおでかけ</figcaption></figure></div>
+      <div class="s-col single"><figure><div class="ph" data-photo="s-c10" style="background-position:50% 40%"></div><figcaption><time>2026.1</time>はじまりの夜</figcaption></figure></div>
+      <div class="s-col single"><figure><div class="ph" data-photo="s-asakusa1" style="background-position:50% 50%"></div><figcaption><time>2026.2.1</time>浅草デート</figcaption></figure></div>
+      <div class="s-col pair">
+        <figure><div class="ph" data-photo="s-asakusa2" style="background-position:50% 40%"></div><figcaption>雷門の前で</figcaption></figure>
+        <figure><div class="ph" data-photo="s-asakusa3" style="background-position:50% 40%"></div><figcaption>食べ歩き</figcaption></figure>
+      </div>
+      <div class="s-col single"><figure><div class="ph" data-photo="s-asakusa4" style="background-position:50% 45%"></div><figcaption>浅草寺</figcaption></figure></div>
+      <div class="s-col pair">
+        <figure><div class="ph" data-photo="s-c04" style="background-position:50% 40%"></div><figcaption><time>2026.2</time>冬のおでかけ</figcaption></figure>
+        <figure><div class="ph" data-photo="s-c02" style="background-position:50% 35%"></div><figcaption>ふたりで笑って</figcaption></figure>
+      </div>
+      <div class="s-col single"><figure><div class="ph" data-photo="s-disney1" style="background-position:50% 40%"></div><figcaption><time>2026.3</time>ディズニーへ</figcaption></figure></div>
+      <div class="s-col pair">
+        <figure><div class="ph" data-photo="s-disney2" style="background-position:50% 35%"></div><figcaption>おそろいのカチューシャ</figcaption></figure>
+        <figure><div class="ph" data-photo="s-disney3" style="background-position:50% 40%"></div><figcaption>シンデレラ城の前で</figcaption></figure>
+      </div>
       <div class="s-col pair">
         <figure><div class="ph" data-photo="story-2026-03" style="background-position:55% 45%"></div><figcaption><time>2026.3</time>桜の季節</figcaption></figure>
         <figure><div class="ph" data-photo="s-b111" style="background-position:50% 45%"></div><figcaption>ロメと桜並木</figcaption></figure>
       </div>
       <div class="s-col single"><figure><div class="ph" data-photo="s-b005" style="background-position:50% 35%"></div><figcaption><time>2026.4</time>お花見ピクニック</figcaption></figure></div>
+      <div class="s-col single"><figure><div class="ph" data-photo="s-b008" style="background-position:50% 40%"></div><figcaption><time>2026.4</time>ロメと夜のおでかけ</figcaption></figure></div>
       <div class="s-col pair">
         <figure><div class="ph" data-photo="s-b113" style="background-position:50% 40%"></div><figcaption>カフェでひと休み</figcaption></figure>
         <figure><div class="ph" data-photo="s-b016" style="background-position:50% 45%"></div><figcaption>ソフトクリーム</figcaption></figure>
@@ -669,7 +685,7 @@ footer{background:var(--night);color:var(--on-night-muted);text-align:center;pad
 /* ===== 出欠フォームの送信先（Google Apps Script のウェブアプリURL） ===== */
 const RSVP_ENDPOINT = '';
 /* 写真を差し替えたら数字を上げる（古い写真が残らないように） */
-const PHOTO_VERSION = 10;
+const PHOTO_VERSION = 11;
 
 /* ---------- 写真の読み込み ---------- */
 document.querySelectorAll('[data-photo]').forEach(el => {
